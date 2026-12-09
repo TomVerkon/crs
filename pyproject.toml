@@ -1,0 +1,12 @@
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+extend-exclude = ["migrations"]
+
+[tool.ruff.lint]
+# pycodestyle, Pyflakes, isort, pyupgrade, bugbear, simplify, Django
+select = ["E", "F", "I", "UP", "B", "SIM", "DJ"]
+
+[tool.ruff.lint.per-file-ignores]
+# Django's generated settings have long strings the formatter can't wrap
+"crs/settings.py" = ["E501"]
