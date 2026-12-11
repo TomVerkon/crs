@@ -1,5 +1,33 @@
-<c-layout title="wits">
-    <c-ui.card title="wits">
-        Hello, World from wits!
-    </c-ui.card>
+<c-layout title="Wits">
+    <div class="max-w-xl space-y-4" style="margin-inline: auto">
+        <c-ui.card title="Wits">
+            <form method="post" class="flex gap-2">
+                {% csrf_token %}
+                <div class="flex-1">
+                    <c-ui.input name="title" placeholder="Title" required maxlength="200" autofocus />
+                </div>
+                <div class="flex-1">
+                    <c-ui.input name="channel" placeholder="Channel" required maxlength="200" />
+                </div>
+                <c-ui.button variant="primary" type="submit" size="sm" style="width: 5rem">Add</c-ui.button>
+            </form>
+        </c-ui.card>
+
+        {% for wit in wits %}
+            <c-ui.card>
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <div>{{ wit.title }}</div>
+                        <div class="text-ink-500 text-sm">{{ wit.channel }}</div>
+                    </div>
+                    <form method="post" action="{% url 'wits:delete' wit.pk %}">
+                        {% csrf_token %}
+                        <c-ui.button variant="danger" type="submit" size="sm" style="width: 5rem">Delete</c-ui.button>
+                    </form>
+                </div>
+            </c-ui.card>
+        {% empty %}
+            <p class="text-center text-ink-500">No wits yet.</p>
+        {% endfor %}
+    </div>
 </c-layout>
