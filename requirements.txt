@@ -1,5 +1,7 @@
 asgiref==3.13.0
 Django==6.1.4
+django-cotton==2.10.0
+django-cotton-ui==0.3.4
 ruff==0.17.6
 sqlparse==0.6.1
 tzdata==2026.6
