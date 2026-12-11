@@ -6,11 +6,12 @@ Django 6.1 project (early stage, scaffold only). Inherits general guidelines fro
 
 - `crs/` — Django project package (settings, root URLconf, ASGI/WSGI). `ROOT_URLCONF = "crs.urls"`.
 - `apps/` — all Django apps live here and are referenced by dotted path (`apps.wits`). `apps/` has an `__init__.py` so `manage.py test` discovers app tests (without it, discovery skips `apps/`).
-- `apps/wits/` — the only app. `WitsConfig.name = "apps.wits"`. Currently just a `home` view rendering `wits/home.html` with cotton-ui; `models.py` and `admin.py` are empty stubs and there are no migrations yet. Tests: `apps/wits/tests.py` (home view) and `crs/tests.py` (project URLs).
+- `apps/wits/`. `WitsConfig.name = "apps.wits"`. Currently just a `home` view rendering `wits/home.html` with cotton-ui; `models.py` and `admin.py` are empty stubs and there are no migrations yet. Tests: `apps/wits/tests.py`, `apps/todo/tests.py` and `crs/tests.py` (project URLs).
+- `apps/todo/` — todo list at `/todo/` (add, toggle done, delete) using cotton-ui; `Todo` model with migration, POST-only toggle/delete views, app-namespaced URLs (`todo:index`, `todo:toggle`, `todo:delete`).
 - `templates/cotton/layout.html` — shared Cotton layout (`<c-layout title="...">`) that loads the cotton-ui stylesheet and JS (plus Alpine.js from CDN). `settings.TEMPLATES['DIRS']` points at `templates/`.
 - `manage.py`, `db.sqlite3` (gitignored, SQLite), `venv/` (gitignored).
 
-URL routing: `crs/urls.py` mounts `admin/` and `wits/` (→ `apps/wits/urls.py`, route `""` named `home`). So the app's page is at `/wits/`; there is no route at `/`.
+URL routing: `crs/urls.py` mounts `admin/`, `wits/` and `todo/` (→ `apps/wits/urls.py`, route `""` named `home`). So the app's page is at `/wits/`; there is no route at `/`.
 
 ## Commands
 

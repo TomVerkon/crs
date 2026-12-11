@@ -1,0 +1,33 @@
+<c-layout title="Todo">
+    <div class="max-w-xl space-y-4" style="margin-inline: auto">
+        <c-ui.card title="Todo">
+            <form method="post" class="flex gap-2">
+                {% csrf_token %}
+                <div class="flex-1">
+                    <c-ui.input name="title" placeholder="What needs doing?" required maxlength="200" autofocus />
+                </div>
+                <c-ui.button variant="primary" type="submit" size="sm" style="width: 5rem">Add</c-ui.button>
+            </form>
+        </c-ui.card>
+
+        {% for todo in todos %}
+            <c-ui.card>
+                <div class="flex items-center justify-between gap-2">
+                    <span{% if todo.done %} class="opacity-60" style="text-decoration: line-through"{% endif %}>{{ todo.title }}</span>
+                    <div class="flex gap-2">
+                        <form method="post" action="{% url 'todo:toggle' todo.pk %}">
+                            {% csrf_token %}
+                            <c-ui.button type="submit" size="sm" style="width: 5rem">{% if todo.done %}Undo{% else %}Done{% endif %}</c-ui.button>
+                        </form>
+                        <form method="post" action="{% url 'todo:delete' todo.pk %}">
+                            {% csrf_token %}
+                            <c-ui.button variant="danger" type="submit" size="sm" style="width: 5rem">Delete</c-ui.button>
+                        </form>
+                    </div>
+                </div>
+            </c-ui.card>
+        {% empty %}
+            <p class="text-center text-ink-500">Nothing to do.</p>
+        {% endfor %}
+    </div>
+</c-layout>
