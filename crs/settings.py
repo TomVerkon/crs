@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'django_cotton',
     'django_cotton_ui',
     'apps.wits',
+    'apps.todo',
 ]
 
 MIDDLEWARE = [
