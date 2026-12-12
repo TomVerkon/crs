@@ -9,6 +9,7 @@ Django 6.1 project (early stage, scaffold only). Inherits general guidelines fro
 - `apps/wits/`. `WitsConfig.name = "apps.wits"`. `Wits` model (title, channel, created). Landing page at `/wits/` (modeled on the todo page): list, add and POST-only delete via cotton-ui; URLs are namespaced (`wits:home`, `wits:delete`). Tests: `apps/wits/tests.py`, `apps/todo/tests.py` and `crs/tests.py` (project URLs).
 - `apps/todo/` — todo list at `/todo/` (add, toggle done, delete) using cotton-ui; `Todo` model with migration, POST-only toggle/delete views, app-namespaced URLs (`todo:index`, `todo:toggle`, `todo:delete`).
 - `templates/cotton/layout.html` — shared Cotton layout (`<c-layout title="...">`) that loads the cotton-ui stylesheet and JS (plus Alpine.js from CDN). `settings.TEMPLATES['DIRS']` points at `templates/`.
+- `static/favicon.ico` — site icon (project name: "cant remember stuff"), linked from the shared layout; `settings.STATICFILES_DIRS` points at `static/`.
 - `manage.py`, `db.sqlite3` (gitignored, SQLite), `venv/` (gitignored).
 
 URL routing: `crs/urls.py` mounts `admin/`, `wits/` and `todo/` (→ `apps/wits/urls.py`, route `""` named `home`). So the app's page is at `/wits/`; there is no route at `/`.
